@@ -44,7 +44,7 @@
                                            #identify #protect #detect  --
  08) Utilizzo apparecchiature/dispositivi degli ospiti       #protect  44
  09) Misure di protezione per lo stabile                     #protect  45
- 10) Test di penetrabilità (Vulnerability Assestment)                  48
+ 10) Test di penetrabilità, valutazione vulnerabilità                  48
                                                    #identify #protect  --
  11) Monitoraggio dei sistemi che erogano servizi    #detect #respond  51
  12) Documento dei servizi sottoposti a Service Line Agreement         52
@@ -2689,71 +2689,72 @@ l'impianto.
 
 [rm27001-mr6flaws]                                             [Pagina 48]
 
-10) Test di penetrabiltà (#identify #protect)
+10) Test di penetrabiltà, valutazione vulnerabilità (#identify #protect)
 
 Si tratta di un processo abbastanza importante, il quale non è consi_
-gliabile per la presentazione in un audit (interno/finale) eseguirlo
-in autonomia.
+gliabile per la preparazione ad un audit (interno o di terze parti) ese_
+guirlo in autonomia.
 E' necessario delegarlo ad un consulente esterno, evitando così un pos_
 sibile conflitto di interessi, tra il Security Manager e l'organizza_
 zione.
-Un test base di penetrabilità viene avviato in questo modo.
-L'incaricato potrebbe chiederci una macchina virtuale interna alla no_
-stra rete, per installare un sistema operativo con tutti gli strumenti
-necessari (vedi nota 10*1), oppure un accesso VPN alla rete interna
-(scelta più probabile).
-Nella prima fase di test, ripetendo diverse scansioni si avrà la possi_
-bilità di trovare sempre un maggior numero di macchine attive, quindi
-scansionarle.
-Terminata la prima scansione, l'incaricato di consegnerà una documenta_
-zione di tutti i servizi disponibili e attivi nelle macchine client e
-server, e i vulnerabilità (base, medie alte) rilevate.
-Dovremo chiudere i servizi non necessari, che quasi sempre sono in as_
-colto su determinate porte (tcp o udp per esempio).
-Questa prima documentazione dovremo conservarla, come evidenza.
-Dopo aver spento servizi non necessari, corretto le vulnerabilità, inse_
-rite password forti ad utenti predefiniti di sistema (elenco degli esem_
-pi dei nomi comuni usati, printer, backup, admin, spool, mysql)
-l'incaricato avvierà una seconda scansione.
+Un primo test di penetrabilità e valutazione di eventuali vulnerabilità
+viene avviato in questo modo.
+L'incaricato spesso chiede una macchina virtuale interna alla rete del_
+l'organizzazione, per installare un sistema operativo con tutti gli stru_
+menti necessari (vedi nota 10*1), oppure un accesso VPN alla rete interna
 
-Da questa seconda fase (chiamata anche follow-up), ci aspetteremo di
-trovare i servizi di rete conosciuti, ma senza la presenza di vulnera_
-bilità esposte.
+Il consulente ripetendo diverse scansioni avrà la possibilità di trovare
+le macchine attive durante il normale orario di lavoro, quindi scansio_
+narle.
+Terminata la scansione, l'incaricato consegnerà una documentazione che
+contiene tutti i servizi disponibili e attivi nelle macchine client e
+server, e le possibili vulnerabilità (critiche, alte, medie) rilevate.
+Sarà necessario chiudere i servizi non necessari, quasi sempre in asco_
+lto su determinate porte (tcp e/o udp per esempio).
+Questa prima documentazione deve essere sempre conservata come evidenza.
+Dopo aver spento servizi non necessari, corretto le vulnerabilità seguen_
+do i suggerimenti inclusi dal consulente, inibito l'accesso agli utenti
+predefiniti di sistema (esempi di nomi comuni usati, printer, backup,
+admin, spool, mysql) l'incaricato avvierà la seconda scansione.
 
-L'incaricato potrebbe far uso di strumenti come Meta Exploit, Rapid 7,
-per rilevare altri tipi di vulnerabilità presenti nei servizi.
-Se lo farà, potrebbe indicarci quali servizi è necessario aggiornare, per
-ridurre problemi di sicurezza.
+Da questa seconda fase (chiamata spesso follow-up), dovrebbero essere ri_
+levati solo servizi di rete conosciuti, senza vulnerabilità esposte.
+In caso contrario, si ripeterà un'altra sanificazione e il successivo
+test di controllo 'follow-up'.
 
-Nota importante per le vulnerabilità rilevate ed impossibili da sanare.
-Capita sopratutto nei sistemi gestionali, ad esempio non è possibile
+Società già accreditate per gestire operazioni di penetrabilità avviate
+e collaudate sono, Ecovadis, Cyence, BitSight, SecurityScorecard, Cyber_
+nance, RiskRecon, Cryptonet Labs, Fortra.
+
+Le organizzazioni che da più di due anni mantengono una certificazione
+ISO/IEC 27001, schedulano test sui nuovi servizi mantenuti dai sistemi
+operativi prima che essi entrino in funzione nell'ambiente di produzione.
+
+
+Nota importante per le vulnerabilità rilevate non possibili da sanare in
+breve tempo.
+Capita sopratutto con i sistemi gestionali, ad esempio non sia possibile
 aggiornare una certa libreria perchè comprometterebbe tutto il funziona_
 mento del servizio. La direzione potrebbe quindi accettare la vulnera_
-bilità (alte/medie), e presentare nel riesame i servizi che portano i
-problemi di sicurezzi, quindi un calendario programmato per gestire
-il rischio oggi accettato.
+bilità (critica/alta/media), e presentare nel riesame di fine anno (oppu_
+re con una valutazione separata scritta dal Security Manager) la stessa
+vulnerabilità con il problema di sicurezza, quindi un calendario program_
+mato per gestire il rischio residuo momentaneamente accettato.
 
-Esistono infine società già accreditate per rilasciare operazioni di
-penetrabilità avviate e collaudate. Alcuni nomi,
 
-Ecovadis, Cyence, BitSight, SecurityScorecard, Cybernance, RiskRecon,
-Cryptonet Labs, Fortra.
-
-Nelle organizzazioni certificate ISO/IEC 27001 da più di due o tre anni,
-potrebbero essere schedulati test sui servizi, e completati prima che
-un sistema operativo entri in funzione nell'organizzazione.
 
 [rm27001-mr6flaws]                                             [Pagina 49]
 
-Riporto l'esempio di un test chiamato "Nessus", operante nel sistema
-operativo Linux.
+Viene riportato l'esempio del test "Nessus", nel sistema operativo Linux,
+ed alcune configurazioni preliminari da attivare, prima della scansione.
+
 In prima parte ci si limita a controllare i pacchetti software instal_
-lati e rilasciati dal gestore
-del sistema operativo, affinchè siano aggiornati, conseguentemente espo_
-sti il meno possibile a problemi relativi alla sicurezza digitale.
-La seconda scansione verifica il filesystem del sistema operativo, i
-permessi ed altri aspetti come la scadenza delle password degli uten_
-ti che vi operano in esso.
+lati e rilasciati dal gestore del sistema, affinchè siano aggiornati,
+conseguentemente esposti il meno possibile a problemi relativi alla si_
+curezza dati.
+La seconda scansione verifica il filesystem del sistema , i permessi ed
+altri aspetti come la scadenza delle password degli utenti che vi operano
+in esso.
 
 Nel file che gestisce l'ingresso degli utenti (/etc/login.defs), questi
 sono valori richiesti,
@@ -2765,7 +2766,7 @@ PASS_WARN_AGE   8
 
 Ogni file presente nel sistema operativo dovrà poi avere solo permessi
 di scrittura dedicati all'utente e il suo relativo gruppo.
-Lato rete, è necessario spegnere alcuni parametri direttamente nelle
+Lato rete, è necessario predisporre alcuni parametri direttamente nelle
 impostazioni del kernel.
 
 /sbin/sysctl -w net.ipv4.icmp_echo_ignore_broadcast=1
@@ -2783,21 +2784,20 @@ impostazioni del kernel.
 /sbin/sysctl -w net.ipv4.conf.all.secure_redirects=0
 /sbin/sysctl -w net.ipv4.conf.all.send_redirects=0
 
-
-Il test "Nessus" procederà quindi con la scansione di tutti i pacchetti
-installati nel sistema Linux, e confronterà i numeri di versione con
-un database aggiornato e mantenuto con le maggior problematiche di
-sicurezza (comprese le vulnerabilità di tipo 0day, quelle rilasciate
-in poche ore dalla scoperta).
-Un report dettagliato sarà generato e verrà quindi analizzato dal no_
-stro amministratore di sistema.
+Il test Nessus procederà quindi con la scansione di tutti i pacchetti
+installati nel sistema, e confronterà i numeri di versione con un data_
+base aggiornato e mantenuto con le maggior problematiche di sicurezza
+(comprese le vulnerabilità di tipo 0day, quelle rilasciate in poche ore
+dalla scoperta).
+Un report dettagliato sarà generato e verrà quindi analizzato dal_
+l'addetto alla sicurezza o amministratore di sistema.
 Esistono finestre di orari manutenzione nei server in produzione
 (solitamente in fascia notturna), nelle quali vengono installati
 pacchetti aggiornati, e risolti particolari casi di problemi sicurezza.
 
-Altre interessanti opzioni di sicurezza da applicare nel sistema opera_
-tivo Linux, le potete trovare nella pagina "Linux Hardening
-Guide" (10*2).
+Interessanti opzioni di sicurezza da applicare nel sistema operativo Li_
+nux, sono disponibili alla pagina internet "Linux Hardening Guide"
+(10*2).
 
 [rm27001-mr6flaws]                                             [Pagina 50]
 
@@ -2807,7 +2807,7 @@ siglio per chi già ricompila il kernel dai sorgenti per poi utilizzare
 la propria immagine (in gergo chiamata boot), è di testare anche un
 approccio ancora più completo (per le configurazioni di sicurezza) come
 queste impostazioni del progetto kernel-hardening-checker (10*3).
-Nella pagina github dedicata ad esso, trovate informazioni riguardo
+Nella pagina github dedicata ad esso, si trovano informazioni riguardo
 lo script di verifica impostazioni.
 
 Lo script è in grado di verificare quali impostazioni sono presenti nel
@@ -2819,25 +2819,23 @@ certe informazioni ai test di vulnerabilità. Esempio, la lista dei pro_
 cessi in uso nel sistema operativo, indirizzi di memoria usati, che
 dovrebbero essere sempre generati con numerazioni numeriche casuali
 (vedi CONFIG_SLAB_FREELIST_RANDOM).
-Oppure opzioni come nospectre_v2, scritte per processori Intel, vulne_
-rabili a difetti di architettura. Vedi Meltdown e Spectre (10*4).
+Anche opzioni come nospectre_v2, scritte per processori Intel, vulne_
+rabili a difetti di architettura, si veda Meltdown e Spectre (10*4).
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+In caso sono esposti servizi internet (di tipo SaaS e/o IaaS) diret_
+tamente dall'organizzazione di cui fate parte, è possibile tramite i
+penetration test venire a conoscenza rispetto vulnerabilità (criti_
+che, alte o medie). Vi sono casi in cui non esiste un'azione di miti_
+gazione o un aggiornameto del software per annullare la vulnerabilità.
+Spesso in questi casi è necessario informare il fornitore o il reparto
+interno interessato, e valutare il tempo necessario per sanare la vul_
+nerabilità. Se il tempo è superiore ai giorni prestabiliti per la sani_
+ficazione (di norma, critica massimo 2, alta, massimo 4, media massimo
+10), è necessario avviare un processo di valutazione che potrebbe poi
+informare possibili terze parte coinvolte (molto spesso si tratta di
+clienti).
+Le terze parti una volta informate della vulnerabilità, potrebbero sta_
+bilire azioni compensative e/o proattive, monitoraggio continuo.
 
 
 
